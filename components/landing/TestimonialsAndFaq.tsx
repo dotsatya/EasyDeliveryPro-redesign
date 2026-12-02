@@ -65,10 +65,19 @@ export function TestimonialsAndFaq() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [plan, setPlan] = useState("Pro ($249/mo)");
+  const [errorMsg, setErrorMsg] = useState("");
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!farmName.trim() || !email.trim()) return;
+    if (!farmName.trim()) {
+      setErrorMsg("Please enter your farm or business name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
+    setErrorMsg("");
     setSubmitted(true);
   }
 
@@ -142,10 +151,13 @@ export function TestimonialsAndFaq() {
                 .
               </p>
 
-              <Accordion className="mt-8 divide-y divide-border rounded-2xl border border-border bg-card px-5">
+              <Accordion
+                defaultValue={["faq-0"]}
+                className="mt-8 divide-y divide-border rounded-2xl border border-border bg-card px-5"
+              >
                 {FAQS.map((faq, idx) => (
                   <AccordionItem key={faq.q} value={`faq-${idx}`} className="border-border">
-                    <AccordionTrigger className="py-4 text-left text-sm font-semibold text-foreground hover:no-underline sm:text-base">
+                    <AccordionTrigger className="cursor-pointer py-4 text-left text-sm font-semibold text-foreground hover:no-underline sm:text-base">
                       {faq.q}
                     </AccordionTrigger>
                     <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
@@ -198,7 +210,15 @@ export function TestimonialsAndFaq() {
                     </Button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+                  <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4">
+                    {errorMsg && (
+                      <div
+                        role="alert"
+                        className="rounded-xl border border-amber-300/40 bg-amber-400/15 px-4 py-2.5 text-xs font-semibold text-amber-100"
+                      >
+                        {errorMsg}
+                      </div>
+                    )}
                     <div>
                       <label
                         htmlFor="farm-name"

@@ -1,12 +1,17 @@
 "use client";
 
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowRight,
   BarChart3,
+  Beef,
   Check,
   CreditCard,
   Leaf,
   Mail,
   MapPin,
+  Milk,
   Package,
   ShieldCheck,
   Sprout,
@@ -15,12 +20,14 @@ import {
 } from "pulsoicon-react";
 import SpotlightCard from "@/components/SpotlightCard";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 
 const INDUSTRIES = [
   {
     id: "csa",
+    icon: Sprout,
     label: "CSA & Organic Farms",
+    shortDesc: "Seasonal harvest boxes & member swaps",
     headline: "Seasonal harvest boxes without spreadsheet chaos",
     summary:
       "Let members customize weekly or bi-weekly boxes based on live field availability, swap items before cutoff, and skip weeks when traveling.",
@@ -29,34 +36,43 @@ const INDUSTRIES = [
       "Automated seasonal crop availability sync",
       "Barn-ready pick, pack & harvest lists",
     ],
+    stat: "Up to 300% first-year subscription growth",
   },
   {
     id: "dairy",
+    icon: Milk,
     label: "Dairy & Creameries",
+    shortDesc: "Standing milkman routes & bottle add-ons",
     headline: "Glass-bottle routes & standing milkman orders",
     summary:
-      "Run recurring doorstep dairy deliveries with neighborhood route days, bottle deposit tracking, and effortless add-ons like butter, eggs, and cheese.",
+      "Run recurring doorstep dairy deliveries with neighborhood route days, standing order schedules, and effortless add-ons like butter, eggs, and cheese.",
     highlights: [
       "Daily, weekly, or bi-weekly standing orders",
       "Zip-code & neighborhood delivery day rules",
       "Account funds & auto-charge billing",
     ],
+    stat: "Automated recurring Stripe & PayPal billing",
   },
   {
     id: "meals",
+    icon: Package,
     label: "Meal Delivery",
+    shortDesc: "Rotating weekly menus & cutoff automation",
     headline: "Fresh prepared meals on autopilot",
     summary:
-      "Manage rotating weekly menus, order cutoffs, dietary tags, and thermal bag drop-offs with automated customer reminders.",
+      "Manage rotating weekly menus, order cutoffs, dietary tags, and thermal bag drop-offs with automated customer reminders and cart recovery.",
     highlights: [
       "Menu rotation & order cutoff automation",
       "Kitchen prep & portion summary reports",
       "Abandoned cart & renewal email flows",
     ],
+    stat: "0% commission on every recurring meal plan",
   },
   {
     id: "butcher",
+    icon: Beef,
     label: "Butcher & Seafood",
+    shortDesc: "Meat shares, cuts & cold-chain drops",
     headline: "Variable-weight cuts & cold-chain logistics",
     summary:
       "Handle grass-fed meat shares, wild-caught seafood boxes, and recurring protein subscriptions with clear invoicing and multiple tax slabs.",
@@ -65,18 +81,7 @@ const INDUSTRIES = [
       "Automated customer invoicing & labels",
       "Mass inventory updates in seconds",
     ],
-  },
-  {
-    id: "bakery",
-    label: "Artisan Bakeries",
-    headline: "Morning bake schedules matched to pre-orders",
-    summary:
-      "Know exact loaf counts before the ovens heat up. Offer bread subscriptions, pastry add-ons, and local café pickup points.",
-    highlights: [
-      "Bake-to-order production quantities",
-      "Pickup hub & farmers market routing",
-      "Referral & coupon campaigns built in",
-    ],
+    stat: "Multi-slab tax rules & batch label printing",
   },
 ];
 
@@ -126,6 +131,11 @@ const FEATURES = [
 ];
 
 export function IndustriesAndFeatures() {
+  const [selectedIndustry, setSelectedIndustry] = useState(INDUSTRIES[0].id);
+  const currentIndustry =
+    INDUSTRIES.find((item) => item.id === selectedIndustry) ?? INDUSTRIES[0];
+  const CurrentIcon = currentIndustry.icon;
+
   return (
     <>
       {/* Industries Section */}
@@ -149,50 +159,116 @@ export function IndustriesAndFeatures() {
             </p>
           </div>
 
-          <div className="mt-10">
-            <Tabs defaultValue="csa" className="w-full">
-              <TabsList className="mx-auto flex h-auto w-full max-w-3xl flex-wrap justify-center gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-xs">
-                {INDUSTRIES.map((ind) => (
-                  <TabsTrigger
+          <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
+            {/* Left: 4 Clearly Visible Industry Selector Cards */}
+            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+              {INDUSTRIES.map((ind) => {
+                const Icon = ind.icon;
+                const active = ind.id === selectedIndustry;
+                return (
+                  <button
                     key={ind.id}
-                    value={ind.id}
-                    className="rounded-xl px-4 py-2 text-xs font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:text-sm"
+                    type="button"
+                    onClick={() => setSelectedIndustry(ind.id)}
+                    aria-pressed={active}
+                    className={`group flex w-full cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all ${
+                      active
+                        ? "border-emerald-700 bg-card shadow-md ring-2 ring-emerald-700/20"
+                        : "border-border bg-card/75 hover:border-emerald-700/40 hover:bg-card"
+                    }`}
                   >
-                    {ind.label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-
-              {INDUSTRIES.map((ind) => (
-                <TabsContent key={ind.id} value={ind.id} className="mt-8">
-                  <div className="mx-auto max-w-4xl rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-10">
-                    <div className="grid items-center gap-8 md:grid-cols-12">
-                      <div className="md:col-span-7">
-                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                    <div
+                      className={`flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                        active
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-emerald-50 text-emerald-800 group-hover:bg-emerald-100"
+                      }`}
+                    >
+                      <Icon className="size-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm font-bold text-foreground sm:text-base">
                           {ind.label}
-                        </span>
-                        <h3 className="mt-2 text-2xl font-bold tracking-tight text-foreground">
-                          {ind.headline}
                         </h3>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                          {ind.summary}
-                        </p>
+                        <ArrowRight
+                          className={`size-4 shrink-0 transition-transform ${
+                            active
+                              ? "translate-x-0.5 text-emerald-700"
+                              : "text-muted-foreground/50 group-hover:translate-x-0.5"
+                          }`}
+                        />
                       </div>
-                      <div className="space-y-3 rounded-xl border border-border bg-secondary/55 p-5 md:col-span-5">
-                        {ind.highlights.map((item) => (
-                          <div key={item} className="flex items-start gap-2.5">
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                        {ind.shortDesc}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: Feature Breakdown Detail Card */}
+            <div className="lg:col-span-7">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentIndustry.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.22 }}
+                    className="flex h-full flex-col justify-between gap-6"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                          <CurrentIcon className="size-3.5" />
+                          {currentIndustry.label}
+                        </span>
+                        <span className="font-mono text-xs font-medium text-muted-foreground">
+                          {currentIndustry.stat}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                        {currentIndustry.headline}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                        {currentIndustry.summary}
+                      </p>
+
+                      <div className="mt-6 space-y-3 rounded-xl border border-border bg-secondary/45 p-5">
+                        {currentIndustry.highlights.map((item) => (
+                          <div key={item} className="flex items-start gap-3">
                             <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white">
                               <Check className="size-3" />
                             </div>
-                            <span className="text-sm font-medium text-foreground">{item}</span>
+                            <span className="text-sm font-medium leading-snug text-foreground">
+                              {item}
+                            </span>
                           </div>
                         ))}
                       </div>
                     </div>
-                  </div>
-                </TabsContent>
-              ))}
-            </Tabs>
+
+                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                      <p className="text-xs font-medium text-muted-foreground sm:text-sm">
+                        Includes managed hosting, route setup &amp; 14-day free trial
+                      </p>
+                      <Button
+                        render={<a href="#demo" />}
+                        size="default"
+                        className="rounded-full bg-primary px-5 text-primary-foreground hover:bg-primary/90"
+                      >
+                        <span>See {currentIndustry.label} Demo</span>
+                        <ArrowRight className="size-4" />
+                      </Button>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         </div>
       </section>
