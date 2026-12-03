@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { IndustriesAndFeatures } from "@/components/landing/IndustriesAndFeatures";
-import { ComparisonAndPricing } from "@/components/landing/ComparisonAndPricing";
+import { ComparisonSection } from "@/components/landing/ComparisonAndPricing";
 import { TestimonialsAndFaq } from "@/components/landing/TestimonialsAndFaq";
 import { Footer } from "@/components/landing/Footer";
 
@@ -12,7 +12,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <IndustriesAndFeatures />
-        <ComparisonAndPricing />
+        <ComparisonSection />
         <TestimonialsAndFaq />
       </main>
       <Footer />

@@ -9,7 +9,7 @@ import {
   MapPin,
   Package,
   ShieldCheck,
-  Sparkles,
+  Sprout,
   Truck,
 } from "pulsoicon-react";
 import BlurText from "@/components/BlurText";
@@ -30,7 +30,7 @@ export function HeroSection() {
   const [activeTab, setActiveTab] = useState<PreviewTab>("box");
 
   return (
-    <section className="relative overflow-hidden border-b border-border/70 bg-background pt-10 pb-14 sm:pt-14 sm:pb-18">
+    <section className="relative overflow-hidden border-b border-border/70 bg-background pt-7 pb-10 sm:pt-14 sm:pb-18">
       <div className="pointer-events-none absolute inset-0 opacity-45">
         <DotGrid
           dotSize={3}
@@ -54,14 +54,14 @@ export function HeroSection() {
               transition={{ duration: 0.4 }}
               className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-800/15 bg-emerald-50/95 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 shadow-xs"
             >
-              <Sparkles className="size-3.5 text-emerald-700" />
+              <Sprout className="size-3.5 text-emerald-700" />
               <span>0% Gross Sales Commission &bull; Keep 100% of Your Harvest</span>
             </motion.div>
 
             <div
               role="heading"
               aria-level={1}
-              className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]"
+              className="text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[3.25rem] lg:leading-[1.08]"
             >
               <BlurText
                 text="All-in-One Farm Subscription Box Software"
@@ -72,7 +72,7 @@ export function HeroSection() {
               />
             </div>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">
               Automate recurring CSA boxes, map local delivery routes, and generate
               instant pick-and-pack lists. Built for farms, dairies, and local food
               producers ready to scale up to{" "}
@@ -85,7 +85,7 @@ export function HeroSection() {
                 size="lg"
                 className="h-12 rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90"
               >
-                <span>Start 14-Day Free Trial</span>
+                <span>Request Free Trial</span>
                 <ArrowRight className="size-4" />
               </Button>
               <Button
@@ -120,7 +120,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.12 }}
-            className="lg:col-span-6"
+            className="hidden lg:col-span-6 lg:block"
           >
             <div className="rounded-2xl border border-border bg-card/95 p-4 shadow-xl backdrop-blur-md sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
@@ -133,7 +133,7 @@ export function HeroSection() {
                 <div
                   role="tablist"
                   aria-label="Operations Console Views"
-                  className="flex gap-1 rounded-full bg-secondary p-1"
+                  className="flex w-full gap-1 rounded-full bg-secondary p-1 sm:w-auto"
                 >
                   {PREVIEW_TABS.map((tab) => {
                     const Icon = tab.icon;
@@ -145,14 +145,14 @@ export function HeroSection() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+                        className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all sm:flex-initial sm:px-3 sm:text-xs ${
                           active
                             ? "bg-primary text-primary-foreground shadow-xs"
                             : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        <Icon className="size-3.5" />
-                        <span>{tab.label}</span>
+                        <Icon className="size-3.5 shrink-0" />
+                        <span className="truncate">{tab.label}</span>
                       </button>
                     );
                   })}
@@ -350,7 +350,7 @@ export function HeroSection() {
             { value: 300, suffix: "%", label: "First-Year Scaling Potential" },
             { value: 0, suffix: "%", label: "Gross Sales Commission" },
             { value: 50, suffix: "%", label: "Avg. 6-Month Order Growth" },
-            { value: 14, suffix: " Days", label: "Risk-Free Trial Period" },
+            { value: 100, suffix: "%", label: "Web Hosting Included" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col">
               <div className="font-mono text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
