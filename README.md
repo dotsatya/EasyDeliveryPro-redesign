@@ -73,9 +73,7 @@ easydeliverypro/
 │   ├── ui/
 │   │   ├── accordion.tsx
 │   │   ├── badge.tsx
-│   │   ├── button.tsx
-│   │   ├── card.tsx
-│   │   └── tabs.tsx
+│   │   └── button.tsx
 │   ├── webstories/
 │   │   └── WebStoriesContent.tsx        # Web stories grid
 │   ├── BlurText.tsx                     # Animated heading component
@@ -90,8 +88,7 @@ easydeliverypro/
     │   ├── features/                    # Admin UI (admin-ui-1..6.jpg) & customer (customer-1..4.jpg) visuals
     │   ├── industries/                  # Industry photos (dairy.jpg, flower.jpg, meal.jpg, produce.jpg)
     │   ├── web-stories/                 # Web story posters (story-1..8)
-    │   ├── logo-mark.png
-    │   └── logo.png
+    │   └── logo-mark.png
     └── transition/
         ├── old.png                      # Original easydeliverypro.com screenshot
         └── new.png                      # Redesigned EasyDeliveryPro screenshot
