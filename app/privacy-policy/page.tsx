@@ -33,8 +33,8 @@ export default function PrivacyPolicyPage() {
           }
         />
 
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <article className="max-w-4xl space-y-8 text-sm leading-relaxed text-muted-foreground sm:space-y-10 sm:text-base">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <article className="max-w-4xl space-y-6 break-words text-xs leading-relaxed text-muted-foreground sm:space-y-10 sm:text-base">
             <section className="space-y-4">
               <p>
                 At EasyDeliveryPro, accessible from https://easydeliverypro.com/, one of
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">Consent</h2>
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">Consent</h2>
               <p>
                 By using our website, you hereby consent to our Privacy Policy and agree
                 to its terms.
@@ -72,7 +72,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">
                 Information We Collect
               </h2>
               <p>
@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">
                 How We Use Your Information
               </h2>
               <p>We use the information we collect in various ways, including to:</p>
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">Log Files</h2>
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">Log Files</h2>
               <p>
                 EasyDeliveryPro follows a standard procedure of using log files. These
                 files log visitors when they visit websites. All hosting companies do this
@@ -130,7 +130,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">
                 Cookies and Web Beacons
               </h2>
               <p>
@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">
                 Third Party Privacy Policies
               </h2>
               <p>
@@ -162,7 +162,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">
                 CCPA Privacy Rights (Do Not Sell My Personal Information)
               </h2>
               <p>
@@ -191,7 +191,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">
                 GDPR Data Protection Rights
               </h2>
               <p>
@@ -235,7 +235,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              <h2 className="text-lg font-bold text-foreground sm:text-2xl">
                 Children&apos;s Information
               </h2>
               <p>

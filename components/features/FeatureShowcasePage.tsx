@@ -41,7 +41,7 @@ export function FeatureShowcasePage({
         <div className="inline-flex items-center rounded-full border border-border bg-secondary p-1">
           <Link
             href="/customer-features"
-            className={`rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:py-2 sm:text-sm ${
               activeRoute === "customer"
                 ? "bg-primary text-primary-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
@@ -51,7 +51,7 @@ export function FeatureShowcasePage({
           </Link>
           <Link
             href="/admin-features"
-            className={`rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all sm:px-5 sm:py-2 sm:text-sm ${
               activeRoute === "admin"
                 ? "bg-primary text-primary-foreground shadow-xs"
                 : "text-muted-foreground hover:text-foreground"

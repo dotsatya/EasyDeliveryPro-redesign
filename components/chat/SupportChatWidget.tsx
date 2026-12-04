@@ -97,7 +97,7 @@ export function SupportChatWidget() {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-label="EasyDeliveryPro Support Chat"
-            className="mb-3 flex h-[470px] w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl sm:w-[370px]"
+            className="mb-3 flex h-[min(450px,calc(100dvh-10rem))] w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl sm:h-[470px] sm:w-[370px]"
           >
             {/* Header */}
             <div className="flex items-center justify-between bg-primary px-4 py-3.5 text-primary-foreground">

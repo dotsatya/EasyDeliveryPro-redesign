@@ -95,11 +95,11 @@ export function HeroSection() {
               .
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-3">
               <Button
                 render={<a href="#demo" />}
                 size="lg"
-                className="h-12 rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90"
+                className="h-11 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90 sm:h-12 sm:px-7 sm:text-base"
               >
                 <span>Request Free Trial</span>
                 <ArrowRight className="size-4" />
@@ -108,7 +108,7 @@ export function HeroSection() {
                 render={<a href="#demo" />}
                 variant="outline"
                 size="lg"
-                className="h-12 rounded-full border-border bg-card/90 px-6 text-base font-semibold text-foreground hover:bg-secondary"
+                className="h-11 rounded-full border-border bg-card/90 px-5 text-sm font-semibold text-foreground hover:bg-secondary sm:h-12 sm:px-6 sm:text-base"
               >
                 <Calendar className="size-4 text-emerald-700" />
                 <span>Schedule Live Demo</span>
@@ -403,7 +403,7 @@ export function HeroSection() {
         </div>
 
         {/* Metrics Strip */}
-        <div className="mt-10 grid grid-cols-2 gap-4 border-t border-border/80 pt-8 sm:grid-cols-4 sm:gap-8">
+        <div className="mt-7 grid grid-cols-2 gap-4 border-t border-border/80 pt-6 sm:mt-10 sm:grid-cols-4 sm:gap-8 sm:pt-8">
           {[
             { value: 300, suffix: "%", label: "First-Year Scaling Potential" },
             { value: 0, suffix: "%", label: "Gross Sales Commission" },
@@ -411,7 +411,7 @@ export function HeroSection() {
             { value: 100, suffix: "%", label: "Web Hosting Included" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col">
-              <div className="font-mono text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
+              <div className="font-mono text-2xl font-extrabold tracking-tight text-primary sm:text-4xl">
                 <CountUp to={stat.value} duration={1.4} />
                 <span>{stat.suffix}</span>
               </div>

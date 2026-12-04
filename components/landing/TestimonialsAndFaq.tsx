@@ -212,11 +212,11 @@ export function TestimonialsAndFaq() {
                     </Button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-4">
+                  <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3 sm:mt-7 sm:space-y-4">
                     {errorMsg && (
                       <div
                         role="alert"
-                        className="rounded-xl border border-amber-300/40 bg-amber-400/15 px-4 py-2.5 text-xs font-semibold text-amber-100"
+                        className="rounded-xl border border-amber-300/40 bg-amber-400/15 px-3.5 py-2 text-xs font-semibold text-amber-100 sm:px-4 sm:py-2.5"
                       >
                         {errorMsg}
                       </div>
@@ -224,7 +224,7 @@ export function TestimonialsAndFaq() {
                     <div>
                       <label
                         htmlFor="farm-name"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-emerald-200"
+                        className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-emerald-200 sm:mb-1.5 sm:text-xs"
                       >
                         Farm or Business Name *
                       </label>
@@ -235,15 +235,15 @@ export function TestimonialsAndFaq() {
                         value={farmName}
                         onChange={(e) => setFarmName(e.target.value)}
                         placeholder="e.g. DDC Organic Farms"
-                        className="h-11 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm text-white placeholder:text-emerald-200/50 focus:border-emerald-300 focus:outline-none"
+                        className="h-10 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 text-xs text-white placeholder:text-emerald-200/50 focus:border-emerald-300 focus:outline-none sm:h-11 sm:px-4 sm:text-sm"
                       />
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
                       <div>
                         <label
                           htmlFor="work-email"
-                          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-emerald-200"
+                          className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-emerald-200 sm:mb-1.5 sm:text-xs"
                         >
                           Email Address *
                         </label>
@@ -254,13 +254,13 @@ export function TestimonialsAndFaq() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@yourfarm.com"
-                          className="h-11 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm text-white placeholder:text-emerald-200/50 focus:border-emerald-300 focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 text-xs text-white placeholder:text-emerald-200/50 focus:border-emerald-300 focus:outline-none sm:h-11 sm:px-4 sm:text-sm"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="phone-number"
-                          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-emerald-200"
+                          className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-emerald-200 sm:mb-1.5 sm:text-xs"
                         >
                           Phone Number
                         </label>
@@ -270,7 +270,7 @@ export function TestimonialsAndFaq() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="(469) 555-0192"
-                          className="h-11 w-full rounded-xl border border-white/20 bg-white/10 px-4 text-sm text-white placeholder:text-emerald-200/50 focus:border-emerald-300 focus:outline-none"
+                          className="h-10 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 text-xs text-white placeholder:text-emerald-200/50 focus:border-emerald-300 focus:outline-none sm:h-11 sm:px-4 sm:text-sm"
                         />
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export function TestimonialsAndFaq() {
                     <div>
                       <label
                         htmlFor="plan-select"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-emerald-200"
+                        className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-emerald-200 sm:mb-1.5 sm:text-xs"
                       >
                         Interested Package
                       </label>
@@ -286,7 +286,7 @@ export function TestimonialsAndFaq() {
                         id="plan-select"
                         value={plan}
                         onChange={(e) => setPlan(e.target.value)}
-                        className="h-11 w-full rounded-xl border border-white/20 bg-emerald-950 px-4 text-sm text-white focus:border-emerald-300 focus:outline-none"
+                        className="h-10 w-full rounded-xl border border-white/20 bg-emerald-950 px-3.5 text-xs text-white focus:border-emerald-300 focus:outline-none sm:h-11 sm:px-4 sm:text-sm"
                       >
                         <option value="BASIC ($99/month)">BASIC ($99/month · $399 setup)</option>
                         <option value="PLUS ($179/month)">PLUS ($179/month · $549 setup)</option>
@@ -297,7 +297,7 @@ export function TestimonialsAndFaq() {
                     <Button
                       type="submit"
                       size="lg"
-                      className="mt-2 h-12 w-full rounded-full bg-emerald-400 text-base font-bold text-emerald-950 shadow-md hover:bg-emerald-300"
+                      className="mt-2 h-11 w-full rounded-full bg-emerald-400 text-sm font-bold text-emerald-950 shadow-md hover:bg-emerald-300 sm:h-12 sm:text-base"
                     >
                       <span>Request Free Trial</span>
                       <ArrowRight className="size-4" />

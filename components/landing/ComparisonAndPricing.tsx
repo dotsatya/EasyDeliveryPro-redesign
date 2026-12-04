@@ -120,7 +120,8 @@ const PLANS = [
   },
   {
     name: "PRO",
-    tagline: "Full suite with customizable CSA boxes, referrals & premium support.",
+    tagline:
+      "Full suite with customizable CSA boxes, referrals & premium support.",
     monthly: 249,
     annual: 2749,
     annualSavings: 239,
@@ -216,7 +217,10 @@ function StatusPill({ cell }: { cell: ComparisonCell }) {
 
 export function ComparisonSection() {
   return (
-    <section id="compare" className="border-b border-border/70 bg-secondary/45 py-10 sm:py-16 lg:py-20">
+    <section
+      id="compare"
+      className="border-b border-border/70 bg-secondary/45 py-6 sm:py-10 lg:py-12"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl text-left md:mx-auto md:text-center">
           <Badge className="mb-3 bg-emerald-100 text-emerald-900 hover:bg-emerald-100">
@@ -226,8 +230,8 @@ export function ComparisonSection() {
             Compare Farm Management Software
           </h2>
           <p className="mt-2.5 text-sm text-muted-foreground sm:mt-3 sm:text-base">
-            Generic eCommerce wasn&apos;t built for perishable harvests, and legacy CSA
-            tools take a cut of every box you sell.
+            Generic eCommerce wasn&apos;t built for perishable harvests, and
+            legacy CSA tools take a cut of every box you sell.
           </p>
         </div>
 
@@ -241,15 +245,21 @@ export function ComparisonSection() {
               <p className="text-sm font-bold text-foreground">{row.feature}</p>
               <div className="mt-3 space-y-2 border-t border-border pt-3 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-emerald-900">EasyDeliveryPro</span>
+                  <span className="font-semibold text-emerald-900">
+                    EasyDeliveryPro
+                  </span>
                   <StatusPill cell={row.edp} />
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-muted-foreground">Generic Ecommerce</span>
+                  <span className="text-muted-foreground">
+                    Generic Ecommerce
+                  </span>
                   <StatusPill cell={row.generic} />
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-muted-foreground">Legacy CSA Tools</span>
+                  <span className="text-muted-foreground">
+                    Legacy CSA Tools
+                  </span>
                   <StatusPill cell={row.legacy} />
                 </div>
               </div>
@@ -262,25 +272,27 @@ export function ComparisonSection() {
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-border bg-secondary/50 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                <th className="px-6 py-4">Capability</th>
-                <th className="bg-emerald-900/5 px-6 py-4 text-emerald-900">
+                <th className="px-4 py-3 lg:px-6 lg:py-4">Capability</th>
+                <th className="bg-emerald-900/5 px-4 py-3 text-emerald-900 lg:px-6 lg:py-4">
                   EasyDeliveryPro
                 </th>
-                <th className="px-6 py-4">Generic Ecommerce</th>
-                <th className="px-6 py-4">Legacy CSA Tools</th>
+                <th className="px-4 py-3 lg:px-6 lg:py-4">Generic Ecommerce</th>
+                <th className="px-4 py-3 lg:px-6 lg:py-4">Legacy CSA Tools</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border text-sm">
+            <tbody className="divide-y divide-border text-xs lg:text-sm">
               {COMPARISON_ROWS.map((row) => (
                 <tr key={row.feature} className="hover:bg-secondary/25">
-                  <td className="px-6 py-4 font-medium text-foreground">{row.feature}</td>
-                  <td className="bg-emerald-900/5 px-6 py-4">
+                  <td className="px-4 py-3 font-medium text-foreground lg:px-6 lg:py-4">
+                    {row.feature}
+                  </td>
+                  <td className="bg-emerald-900/5 px-4 py-3 lg:px-6 lg:py-4">
                     <StatusPill cell={row.edp} />
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-3 lg:px-6 lg:py-4">
                     <StatusPill cell={row.generic} />
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 py-3 lg:px-6 lg:py-4">
                     <StatusPill cell={row.legacy} />
                   </td>
                 </tr>
@@ -311,7 +323,9 @@ export function PricingSection() {
   const [competitorFeeRate, setCompetitorFeeRate] = useState(4);
 
   const annualGrossSales = weeklyBoxes * avgBoxPrice * 52;
-  const competitorAnnualFees = Math.round((annualGrossSales * competitorFeeRate) / 100);
+  const competitorAnnualFees = Math.round(
+    (annualGrossSales * competitorFeeRate) / 100,
+  );
 
   return (
     <>
@@ -363,7 +377,10 @@ export function PricingSection() {
         </div>
       </PageHero>
 
-      <section id="pricing" className="border-b border-border/70 bg-secondary/40 py-10 sm:py-16 lg:py-20">
+      <section
+        id="pricing"
+        className="border-b border-border/70 bg-secondary/40 py-6 sm:py-10 lg:py-12"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-stretch gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {PLANS.map((plan) => (
@@ -379,7 +396,9 @@ export function PricingSection() {
               >
                 <div>
                   <div className="flex min-h-7 items-center justify-between gap-2">
-                    <h3 className="text-base font-bold text-foreground sm:text-xl">{plan.name}</h3>
+                    <h3 className="text-base font-bold text-foreground sm:text-xl">
+                      {plan.name}
+                    </h3>
                     {plan.popular && (
                       <Badge className="bg-emerald-700 text-white hover:bg-emerald-700">
                         <Star className="mr-1 size-3 fill-current" />
@@ -452,7 +471,9 @@ export function PricingSection() {
                     </span>
                     <span
                       className={`text-[10px] font-medium ${
-                        plan.popular ? "text-emerald-200" : "text-muted-foreground"
+                        plan.popular
+                          ? "text-emerald-200"
+                          : "text-muted-foreground"
                       }`}
                     >
                       (No Credit Card Required)
@@ -476,8 +497,8 @@ export function PricingSection() {
                 Available Add-ons
               </h2>
               <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-                Enhance your BASIC or PLUS plan with individual capabilities as your
-                delivery operation grows.
+                Enhance your BASIC or PLUS plan with individual capabilities as
+                your delivery operation grows.
               </p>
             </div>
 
@@ -524,15 +545,18 @@ export function PricingSection() {
                 <h3 className="mt-2.5 text-lg font-extrabold tracking-tight text-foreground sm:mt-3 sm:text-2xl">
                   See how much harvest revenue you keep
                 </h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">
-                  Most CSA &amp; marketplace platforms take 3%&ndash;5% of every order.
-                  Adjust your weekly volume to see your annual savings with EasyDeliveryPro.
+                <p className="mt-1.5 text-xs leading-snug text-muted-foreground sm:text-sm">
+                  Most CSA &amp; marketplace platforms take 3%&ndash;5% of every
+                  order. Adjust your weekly volume to see your annual savings
+                  with EasyDeliveryPro.
                 </p>
 
-                <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-border bg-card p-4">
+                <div className="mt-4 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-5">
+                  <div className="rounded-xl border border-border bg-card p-3.5 sm:rounded-2xl sm:p-4">
                     <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                      <label htmlFor="weekly-boxes-range">Weekly Active Boxes</label>
+                      <label htmlFor="weekly-boxes-range">
+                        Weekly Active Boxes
+                      </label>
                       <span className="font-mono text-sm font-bold text-foreground">
                         {weeklyBoxes} boxes/wk
                       </span>
@@ -554,7 +578,7 @@ export function PricingSection() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-border bg-card p-4">
+                  <div className="rounded-xl border border-border bg-card p-3.5 sm:rounded-2xl sm:p-4">
                     <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
                       <label htmlFor="box-price-range">Average Box Price</label>
                       <span className="font-mono text-sm font-bold text-foreground">
@@ -600,7 +624,7 @@ export function PricingSection() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-emerald-900/15 bg-primary p-6 text-primary-foreground shadow-md lg:col-span-5">
+              <div className="rounded-xl border border-emerald-900/15 bg-primary p-4 text-primary-foreground shadow-md sm:rounded-2xl sm:p-6 lg:col-span-5">
                 <div className="flex items-center justify-between border-b border-white/15 pb-3">
                   <span className="text-xs font-semibold uppercase tracking-wider text-emerald-200">
                     Annual Revenue Impact
@@ -608,9 +632,11 @@ export function PricingSection() {
                   <DollarSign className="size-4 text-emerald-300" />
                 </div>
 
-                <div className="mt-4 space-y-3 text-sm">
+                <div className="mt-3 space-y-2.5 text-xs sm:mt-4 sm:space-y-3 sm:text-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-emerald-100/80">Annual Gross Sales</span>
+                    <span className="text-emerald-100/80">
+                      Annual Gross Sales
+                    </span>
                     <span className="font-mono font-semibold text-white">
                       ${annualGrossSales.toLocaleString()}/yr
                     </span>
@@ -624,8 +650,12 @@ export function PricingSection() {
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-emerald-100/80">EasyDeliveryPro Commission</span>
-                    <span className="font-mono font-semibold text-emerald-300">$0/yr</span>
+                    <span className="text-emerald-100/80">
+                      EasyDeliveryPro Commission
+                    </span>
+                    <span className="font-mono font-semibold text-emerald-300">
+                      $0/yr
+                    </span>
                   </div>
                 </div>
 
@@ -641,7 +671,7 @@ export function PricingSection() {
             </div>
           </div>
         </div>
-    </section>
+      </section>
     </>
   );
 }
