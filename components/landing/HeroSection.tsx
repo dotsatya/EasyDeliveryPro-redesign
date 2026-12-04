@@ -20,18 +20,19 @@ import { Button } from "@/components/ui/button";
 
 type PreviewTab = "box" | "routes" | "pack";
 
-const PREVIEW_TABS: { id: PreviewTab; label: string; icon: typeof Package }[] = [
-  { id: "box", label: "Box Builder", icon: Package },
-  { id: "routes", label: "Route Map", icon: MapPin },
-  { id: "pack", label: "Pick & Pack", icon: Truck },
-];
+const PREVIEW_TABS: { id: PreviewTab; label: string; icon: typeof Package }[] =
+  [
+    { id: "box", label: "Box Builder", icon: Package },
+    { id: "routes", label: "Route Map", icon: MapPin },
+    { id: "pack", label: "Pick & Pack", icon: Truck },
+  ];
 
 export function HeroSection() {
   const [activeTab, setActiveTab] = useState<PreviewTab>("box");
 
   return (
     <section className="relative overflow-hidden border-b border-border/70 bg-background pt-7 pb-10 sm:pt-14 sm:pb-18">
-      <div className="pointer-events-none absolute inset-0 opacity-45">
+      <div className="pointer-events-none absolute inset-0 opacity-45 ">
         <DotGrid
           dotSize={3}
           gap={26}
@@ -42,6 +43,16 @@ export function HeroSection() {
           shockStrength={3}
           returnDuration={1.4}
         />
+        {/* <DotGrid
+          dotSize={3}
+          gap={26}
+          baseColor="#b8d4c5"
+          activeColor="#b8d4c5"
+          proximity={0}
+          shockRadius={0}
+          shockStrength={0}
+          returnDuration={1.4}
+        /> */}
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -55,7 +66,9 @@ export function HeroSection() {
               className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-800/15 bg-emerald-50/95 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 shadow-xs"
             >
               <Sprout className="size-3.5 text-emerald-700" />
-              <span>0% Gross Sales Commission &bull; Keep 100% of Your Harvest</span>
+              <span>
+                0% Gross Sales Commission &bull; Keep 100% of Your Harvest
+              </span>
             </motion.div>
 
             <div
@@ -73,10 +86,13 @@ export function HeroSection() {
             </div>
 
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">
-              Automate recurring CSA boxes, map local delivery routes, and generate
-              instant pick-and-pack lists. Built for farms, dairies, and local food
-              producers ready to scale up to{" "}
-              <span className="font-semibold text-foreground">300% in year one</span>.
+              Automate recurring CSA boxes, map local delivery routes, and
+              generate instant pick-and-pack lists. Built for farms, dairies,
+              and local food producers ready to scale up to{" "}
+              <span className="font-semibold text-foreground">
+                300% in year one
+              </span>
+              .
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -185,18 +201,38 @@ export function HeroSection() {
                       </div>
                       <div className="grid gap-2.5 sm:grid-cols-2">
                         {[
-                          { name: "Heirloom Tomatoes", qty: "2 lbs", tag: "In Season" },
-                          { name: "Pasture-Raised Eggs", qty: "1 doz", tag: "Add-On" },
-                          { name: "Raw Jersey Milk", qty: "1/2 gal", tag: "Recurring" },
-                          { name: "Sourdough Boule", qty: "1 loaf", tag: "Swapped" },
+                          {
+                            name: "Heirloom Tomatoes",
+                            qty: "2 lbs",
+                            tag: "In Season",
+                          },
+                          {
+                            name: "Pasture-Raised Eggs",
+                            qty: "1 doz",
+                            tag: "Add-On",
+                          },
+                          {
+                            name: "Raw Jersey Milk",
+                            qty: "1/2 gal",
+                            tag: "Recurring",
+                          },
+                          {
+                            name: "Sourdough Boule",
+                            qty: "1 loaf",
+                            tag: "Swapped",
+                          },
                         ].map((item) => (
                           <div
                             key={item.name}
                             className="flex items-center justify-between rounded-xl border border-border bg-background/70 px-3.5 py-2.5"
                           >
                             <div>
-                              <p className="text-sm font-semibold text-foreground">{item.name}</p>
-                              <p className="font-mono text-xs text-muted-foreground">{item.qty}</p>
+                              <p className="text-sm font-semibold text-foreground">
+                                {item.name}
+                              </p>
+                              <p className="font-mono text-xs text-muted-foreground">
+                                {item.qty}
+                              </p>
                             </div>
                             <span className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-medium text-emerald-900">
                               {item.tag}
@@ -208,7 +244,9 @@ export function HeroSection() {
                         <span className="text-xs font-medium text-emerald-200">
                           Real-time inventory synced across 142 active boxes
                         </span>
-                        <span className="font-mono text-sm font-bold">$54.00 / wk</span>
+                        <span className="font-mono text-sm font-bold">
+                          $54.00 / wk
+                        </span>
                       </div>
                     </motion.div>
                   )}
@@ -278,7 +316,9 @@ export function HeroSection() {
                         <span className="text-xs font-medium text-emerald-200">
                           Zip-code delivery days &amp; SMS alerts automated
                         </span>
-                        <span className="font-mono text-sm font-bold">86 / 86 Verified</span>
+                        <span className="font-mono text-sm font-bold">
+                          86 / 86 Verified
+                        </span>
                       </div>
                     </motion.div>
                   )}
@@ -307,10 +347,26 @@ export function HeroSection() {
                       </div>
                       <div className="divide-y divide-border rounded-xl border border-border bg-background/70">
                         {[
-                          { sku: "ORG-TOM-2LB", item: "Heirloom Tomatoes (2 lb)", total: "184 lbs" },
-                          { sku: "EGG-PAS-12", item: "Pasture-Raised Eggs (Dozen)", total: "96 doz" },
-                          { sku: "MLK-JER-HG", item: "Raw Jersey Milk (Half Gal)", total: "64 btls" },
-                          { sku: "GRE-MIX-8OZ", item: "Spring Salad Mix (8 oz)", total: "112 bags" },
+                          {
+                            sku: "ORG-TOM-2LB",
+                            item: "Heirloom Tomatoes (2 lb)",
+                            total: "184 lbs",
+                          },
+                          {
+                            sku: "EGG-PAS-12",
+                            item: "Pasture-Raised Eggs (Dozen)",
+                            total: "96 doz",
+                          },
+                          {
+                            sku: "MLK-JER-HG",
+                            item: "Raw Jersey Milk (Half Gal)",
+                            total: "64 btls",
+                          },
+                          {
+                            sku: "GRE-MIX-8OZ",
+                            item: "Spring Salad Mix (8 oz)",
+                            total: "112 bags",
+                          },
                         ].map((row) => (
                           <div
                             key={row.sku}
@@ -334,7 +390,9 @@ export function HeroSection() {
                         <span className="text-xs font-medium text-emerald-200">
                           Batch invoices &amp; crate labels generated in 1 click
                         </span>
-                        <span className="font-mono text-sm font-bold">456 Units</span>
+                        <span className="font-mono text-sm font-bold">
+                          456 Units
+                        </span>
                       </div>
                     </motion.div>
                   )}

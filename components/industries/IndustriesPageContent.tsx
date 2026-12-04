@@ -15,12 +15,23 @@ import {
   Utensils,
 } from "pulsoicon-react";
 import { PageHero } from "@/components/layout/PageHero";
-import SpotlightCard from "@/components/SpotlightCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-const INDUSTRIES = {
-  produce: {
+interface IndustryItem {
+  id: string;
+  num: string;
+  icon: typeof Carrot;
+  image?: string;
+  imageAlt?: string;
+  title: string;
+  tag: string;
+  description: string;
+  bullets: string[];
+}
+
+const INDUSTRIES: IndustryItem[] = [
+  {
     id: "produce-business",
     num: "01",
     icon: Carrot,
@@ -29,9 +40,14 @@ const INDUSTRIES = {
     title: "Produce Business",
     tag: "Farms & CSAs",
     description:
-      "EasyDeliveryPro is designed to help you manage your farm more efficiently and effectively, so you can focus on what's important - running your business. With our farm management software, you'll be able to track your finances, inventory, and performance data so you can make informed decisions about your business. Plus, our software is easy to use and comes with customer support, so you can always get the help you need. Don't wait any longer, invest in your business today and see how it can help take your business to new heights.",
+      "EasyDeliveryPro is designed to help you manage your farm more efficiently and effectively, so you can focus on what's important - running your business.",
+    bullets: [
+      "Track finances, inventory, and farm performance data in one place",
+      "Customize weekly or seasonal CSA harvest boxes with item swaps",
+      "Easy-to-use interface backed by dedicated customer support",
+    ],
   },
-  dairy: {
+  {
     id: "dairy-business",
     num: "02",
     icon: Milk,
@@ -40,9 +56,14 @@ const INDUSTRIES = {
     title: "Dairy Business",
     tag: "Creameries & Routes",
     description:
-      "EasyDeliveryPro is the perfect software solution for busy dairy farmers who are looking to increase their revenue. Our software is easy to use and our team of experts is always on hand to offer support and advice. With EasyDeliveryPro, you can manage your dairy deliveries with ease, making it the perfect solution for those in the dairy industry.",
+      "EasyDeliveryPro is the perfect software solution for busy dairy farmers who are looking to increase their revenue and manage recurring milk routes with ease.",
+    bullets: [
+      "Automate recurring milk, butter, and dairy route deliveries",
+      "Manage home delivery zones and local pickup points effortlessly",
+      "Backed by our team of experts for ongoing support and advice",
+    ],
   },
-  flower: {
+  {
     id: "flower-business",
     num: "03",
     icon: Flower2,
@@ -51,9 +72,14 @@ const INDUSTRIES = {
     title: "Flower Business",
     tag: "Florists & Growers",
     description:
-      "If you're in the business of selling flowers, EasyDeliveryPro is just what you need to take your business to the next level. With our easy-to-use interface, you can manage your deliveries with ease and efficiency. Whether you're delivering flowers to a wedding or funeral, our software makes it easy to get the job done right. So if you're looking for a hassle-free way to manage your flower business, look no further than our delivery software solution.",
+      "If you're in the business of selling flowers, EasyDeliveryPro is just what you need to take your business to the next level with hassle-free delivery management.",
+    bullets: [
+      "Manage recurring bouquet subscriptions and one-off event orders",
+      "Coordinate deliveries for weddings, events, and local storefronts",
+      "Clean, intuitive interface for fast order and route scheduling",
+    ],
   },
-  meal: {
+  {
     id: "meal-business",
     num: "04",
     icon: Utensils,
@@ -62,18 +88,28 @@ const INDUSTRIES = {
     title: "Meal Business",
     tag: "Prepared Meals & Kits",
     description:
-      "If you own or operate a meal business, EasyDeliveryPro is a must-have. It helps streamline your operations so you can focus on what's important - running your business! With our software, you can manage orders, customers, and deliveries with ease. Plus, our user-friendly interface makes it easy to get started - no matter your technical skills. So why wait? Get started today and see how our meal delivery software can help take your business to the next level!",
+      "If you own or operate a meal business, EasyDeliveryPro is a must-have. It helps streamline your operations so you can focus on running your kitchen and business.",
+    bullets: [
+      "Manage customer orders, dietary selections, and deliveries with ease",
+      "User-friendly interface makes it easy to get started with any team",
+      "Automated order cutoffs, reminders, and recurring meal plans",
+    ],
   },
-  poultry: {
+  {
     id: "poultry-business",
     num: "05",
     icon: Egg,
     title: "Poultry Business",
     tag: "Eggs & Pasture Poultry",
     description:
-      "If you're looking for a way to manage your poultry business, EasyDeliveryPro is the perfect solution. With our easy-to-use interface, you can keep track of your products, customers, and inventory with ease. Plus, our software is always updated with the latest features and security enhancements, so you can rest assured that your business is running smoothly.",
+      "If you're looking for a way to manage your poultry business, EasyDeliveryPro is the perfect solution to keep track of products, customers, and inventory.",
+    bullets: [
+      "Real-time inventory tracking that updates automatically with every order",
+      "Manage egg subscriptions, pasture poultry cuts, and customer balances",
+      "Continuous feature and security updates with 0% gross sales commission",
+    ],
   },
-};
+];
 
 export function IndustriesPageContent() {
   const [name, setName] = useState("");
@@ -140,314 +176,123 @@ export function IndustriesPageContent() {
         }
       >
         <div className="flex flex-wrap gap-1.5 sm:gap-2">
-          {[
-            { label: "01 Produce", href: "#produce-business" },
-            { label: "02 Dairy", href: "#dairy-business" },
-            { label: "03 Flower", href: "#flower-business" },
-            { label: "04 Meal", href: "#meal-business" },
-            { label: "05 Poultry", href: "#poultry-business" },
-          ].map((pill) => (
+          {INDUSTRIES.map((ind) => (
             <a
-              key={pill.href}
-              href={pill.href}
+              key={ind.id}
+              href={`#${ind.id}`}
               className="rounded-full border border-border bg-card/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-foreground shadow-xs transition-colors hover:border-emerald-700/40 hover:bg-secondary sm:px-3.5 sm:py-1.5 sm:text-xs"
             >
-              {pill.label}
+              {ind.num} {ind.title.replace(" Business", "")}
             </a>
           ))}
         </div>
       </PageHero>
 
-      {/* Asymmetric Editorial Bento Showcase */}
-      <section className="border-b border-border/70 bg-secondary/40 py-8 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl space-y-4 px-4 sm:space-y-6 sm:px-6 lg:px-8">
-          {/* Row 1: 7 / 5 Asymmetric Split */}
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-12">
-            {/* 01 Produce Business — Featured Wide Card */}
-            <motion.div
-              id={INDUSTRIES.produce.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4 }}
-              className="scroll-mt-24 lg:col-span-7"
-            >
-              <SpotlightCard
-                theme="light"
-                spotlightColor="rgba(21, 128, 61, 0.14)"
-                className="group flex h-full flex-col justify-between overflow-hidden rounded-xl p-3.5 sm:rounded-3xl sm:p-8"
+      {/* Alternating Industry Sections (matching Admin Features layout) */}
+      <section className="border-b border-border/70 bg-secondary/35 py-8 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl space-y-6 px-4 sm:space-y-14 sm:px-6 lg:px-8">
+          {INDUSTRIES.map((industry, idx) => {
+            const imageFirst = idx % 2 === 0;
+            const Icon = industry.icon;
+            return (
+              <motion.div
+                key={industry.id}
+                id={industry.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.4 }}
+                className="scroll-mt-24 grid items-center gap-4 sm:gap-8 lg:grid-cols-12 lg:gap-12"
               >
-                <div className="grid items-center gap-4 sm:gap-6 md:grid-cols-12">
-                  <div className="md:col-span-5">
-                    <div className="relative h-44 w-full overflow-hidden rounded-xl border border-border bg-secondary sm:rounded-2xl md:h-64">
+                <div
+                  className={`lg:col-span-5 ${
+                    imageFirst ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  {industry.image ? (
+                    <div className="relative h-44 w-full overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:h-64 sm:rounded-2xl">
                       <Image
-                        src={INDUSTRIES.produce.image}
-                        alt={INDUSTRIES.produce.imageAlt}
+                        src={industry.image}
+                        alt={industry.imageAlt ?? industry.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 30vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        className="object-cover"
                       />
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-3 rounded-[6px] border border-white/40"
                       />
                     </div>
-                  </div>
-                  <div className="md:col-span-7">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
-                        <Carrot className="size-3 text-emerald-700" />
-                        {INDUSTRIES.produce.tag}
-                      </span>
-                    </div>
-                    <h2 className="mt-2 text-base font-extrabold tracking-tight text-foreground sm:mt-3 sm:text-3xl">
-                      {INDUSTRIES.produce.title}
-                    </h2>
-                    <p className="mt-2 text-xs leading-snug text-muted-foreground sm:mt-3 sm:text-sm sm:leading-relaxed">
-                      {INDUSTRIES.produce.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-col items-stretch gap-2.5 border-t border-border pt-3.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
-                  <span className="text-[11px] font-medium text-muted-foreground sm:text-xs">
-                    Finances, inventory &amp; farm performance tracking
-                  </span>
-                  <Button
-                    type="button"
-                    onClick={() => handleSelectIndustryForTrial(INDUSTRIES.produce.title)}
-                    className="w-full cursor-pointer rounded-full bg-primary px-5 text-primary-foreground hover:bg-primary/90 sm:w-auto"
-                  >
-                    <span>Request Free Trial</span>
-                    <ArrowRight className="size-4" />
-                  </Button>
-                </div>
-              </SpotlightCard>
-            </motion.div>
-
-            {/* 02 Dairy Business — Deep Forest Emerald Contrast Card */}
-            <motion.div
-              id={INDUSTRIES.dairy.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: 0.06 }}
-              className="scroll-mt-24 lg:col-span-5"
-            >
-              <div className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-emerald-900/20 bg-primary p-3.5 text-primary-foreground shadow-lg sm:rounded-3xl sm:p-8">
-                <div>
-                  <div className="relative mb-3.5 h-36 w-full overflow-hidden rounded-lg border border-white/15 sm:mb-5 sm:h-44 sm:rounded-2xl">
-                    <Image
-                      src={INDUSTRIES.dairy.image}
-                      alt={INDUSTRIES.dairy.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-3 rounded-[6px] border border-white/40"
-                    />
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-200">
-                    <Milk className="size-3" />
-                    {INDUSTRIES.dairy.tag}
-                  </span>
-                  <h2 className="mt-2 text-base font-extrabold tracking-tight text-white sm:mt-3 sm:text-2xl">
-                    {INDUSTRIES.dairy.title}
-                  </h2>
-                  <p className="mt-2 text-xs leading-snug text-emerald-100/85 sm:mt-3 sm:text-sm sm:leading-relaxed">
-                    {INDUSTRIES.dairy.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex flex-col items-stretch gap-2.5 border-t border-white/15 pt-3.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
-                  <span className="text-[11px] font-medium text-emerald-200/80 sm:text-xs">
-                    Expert dairy support
-                  </span>
-                  <Button
-                    type="button"
-                    onClick={() => handleSelectIndustryForTrial(INDUSTRIES.dairy.title)}
-                    className="w-full cursor-pointer rounded-full bg-emerald-400 px-5 font-bold text-emerald-950 hover:bg-emerald-300 sm:w-auto"
-                  >
-                    <span>Request Free Trial</span>
-                    <ArrowRight className="size-4" />
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Row 2: 3-Column Editorial Bento (Flower, Meal, Poultry) */}
-          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-12">
-            {/* 03 Flower Business */}
-            <motion.div
-              id={INDUSTRIES.flower.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: 0.08 }}
-              className="scroll-mt-24 lg:col-span-4"
-            >
-              <SpotlightCard
-                theme="light"
-                spotlightColor="rgba(21, 128, 61, 0.14)"
-                className="group flex h-full flex-col justify-between rounded-xl p-3.5 sm:rounded-3xl sm:p-6"
-              >
-                <div>
-                  <div className="relative mb-3.5 h-36 w-full overflow-hidden rounded-lg border border-border bg-secondary sm:mb-5 sm:h-44 sm:rounded-2xl">
-                    <Image
-                      src={INDUSTRIES.flower.image}
-                      alt={INDUSTRIES.flower.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-3 rounded-[6px] border border-white/40"
-                    />
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
-                    <Flower2 className="size-3 text-emerald-700" />
-                    {INDUSTRIES.flower.tag}
-                  </span>
-                  <h2 className="mt-2 text-sm font-extrabold tracking-tight text-foreground sm:mt-3 sm:text-xl">
-                    {INDUSTRIES.flower.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-snug text-muted-foreground sm:mt-2.5 sm:text-sm sm:leading-relaxed">
-                    {INDUSTRIES.flower.description}
-                  </p>
-                </div>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => handleSelectIndustryForTrial(INDUSTRIES.flower.title)}
-                  className="mt-4 w-full cursor-pointer rounded-full border-border bg-background hover:bg-secondary sm:mt-6"
-                >
-                  <span>Request Free Trial</span>
-                  <ArrowRight className="size-4" />
-                </Button>
-              </SpotlightCard>
-            </motion.div>
-
-            {/* 04 Meal Business */}
-            <motion.div
-              id={INDUSTRIES.meal.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: 0.12 }}
-              className="scroll-mt-24 lg:col-span-4"
-            >
-              <SpotlightCard
-                theme="light"
-                spotlightColor="rgba(21, 128, 61, 0.14)"
-                className="group flex h-full flex-col justify-between rounded-xl p-3.5 sm:rounded-3xl sm:p-6"
-              >
-                <div>
-                  <div className="relative mb-3.5 h-36 w-full overflow-hidden rounded-lg border border-border bg-secondary sm:mb-5 sm:h-44 sm:rounded-2xl">
-                    <Image
-                      src={INDUSTRIES.meal.image}
-                      alt={INDUSTRIES.meal.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-3 rounded-[6px] border border-white/40"
-                    />
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
-                    <Utensils className="size-3 text-emerald-700" />
-                    {INDUSTRIES.meal.tag}
-                  </span>
-                  <h2 className="mt-2 text-sm font-extrabold tracking-tight text-foreground sm:mt-3 sm:text-xl">
-                    {INDUSTRIES.meal.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-snug text-muted-foreground sm:mt-2.5 sm:text-sm sm:leading-relaxed">
-                    {INDUSTRIES.meal.description}
-                  </p>
-                </div>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => handleSelectIndustryForTrial(INDUSTRIES.meal.title)}
-                  className="mt-4 w-full cursor-pointer rounded-full border-border bg-background hover:bg-secondary sm:mt-6"
-                >
-                  <span>Request Free Trial</span>
-                  <ArrowRight className="size-4" />
-                </Button>
-              </SpotlightCard>
-            </motion.div>
-
-            {/* 05 Poultry Business — Warm Editorial Typographic Card (No Image Needed) */}
-            <motion.div
-              id={INDUSTRIES.poultry.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: 0.16 }}
-              className="scroll-mt-24 md:col-span-2 lg:col-span-4"
-            >
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-emerald-900/15 bg-muted p-3.5 shadow-xs sm:rounded-3xl sm:p-7">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-3 -top-6 font-mono text-7xl font-black text-emerald-950/[0.05] select-none sm:text-8xl"
-                >
-                  05
-                </span>
-
-                <div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs sm:size-11 sm:rounded-xl">
-                      <Egg className="size-4 sm:size-5" />
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
-                      <Egg className="size-3 text-emerald-700" />
-                      {INDUSTRIES.poultry.tag}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3 text-base font-extrabold tracking-tight text-foreground sm:mt-5 sm:text-2xl">
-                    {INDUSTRIES.poultry.title}
-                  </h2>
-                  <p className="mt-2 text-xs leading-snug text-muted-foreground sm:mt-3 sm:text-sm sm:leading-relaxed">
-                    {INDUSTRIES.poultry.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
-                    {[
-                      "Live Inventory",
-                      "Customer Tracking",
-                      "Security Updates",
-                      "0% Commission",
-                    ].map((chip) => (
+                  ) : (
+                    <div className="relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-xl border border-emerald-900/15 bg-primary p-5 text-primary-foreground shadow-sm sm:h-64 sm:rounded-2xl sm:p-6">
                       <span
-                        key={chip}
-                        className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-2 -top-4 font-mono text-8xl font-black text-white/[0.06] select-none"
                       >
-                        <Check className="size-3 text-emerald-700" />
-                        {chip}
+                        {industry.num}
                       </span>
-                    ))}
-                  </div>
+                      <div className="flex size-10 items-center justify-center rounded-xl bg-white/15 text-emerald-300">
+                        <Icon className="size-5" />
+                      </div>
+                      <div>
+                        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+                          {industry.tag}
+                        </p>
+                        <p className="mt-1 text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                          {industry.title}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                <Button
-                  type="button"
-                  onClick={() => handleSelectIndustryForTrial(INDUSTRIES.poultry.title)}
-                  className="mt-6 w-full cursor-pointer rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
+                <div
+                  className={`lg:col-span-7 ${
+                    imageFirst ? "lg:order-2" : "lg:order-1"
+                  }`}
                 >
-                  <span>Request Free Trial</span>
-                  <ArrowRight className="size-4" />
-                </Button>
-              </div>
-            </motion.div>
-          </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700 sm:text-xs">
+                    <Icon className="size-3.5" />
+                    <span>
+                      {industry.num} &bull; {industry.tag}
+                    </span>
+                  </span>
+                  <h2 className="mt-1 text-lg font-extrabold tracking-tight text-foreground sm:mt-2 sm:text-3xl">
+                    {industry.title}
+                  </h2>
+                  <p className="mt-2 text-xs leading-snug text-muted-foreground sm:mt-3 sm:text-base sm:leading-relaxed">
+                    {industry.description}
+                  </p>
+
+                  <ul className="mt-3 space-y-2 sm:mt-5 sm:space-y-3">
+                    {industry.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5 sm:gap-3">
+                        <div className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white sm:size-5">
+                          <Check className="size-2.5 sm:size-3" />
+                        </div>
+                        <span className="text-xs leading-snug text-muted-foreground sm:text-base sm:leading-relaxed">
+                          {bullet}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-4 sm:mt-6">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleSelectIndustryForTrial(industry.title)}
+                      className="cursor-pointer rounded-full border-border bg-card px-4 text-xs font-semibold hover:bg-secondary sm:h-10 sm:px-5 sm:text-sm"
+                    >
+                      <span>Request Free Trial</span>
+                      <ArrowRight className="size-3.5 sm:size-4" />
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
